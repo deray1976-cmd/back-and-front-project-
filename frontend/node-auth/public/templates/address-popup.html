@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <title data-i18n="popup.addresses_title">Adreces</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="popup-body">
+
+<div class="popup-container">
+
+    <h2 data-i18n="popup.addresses_title">Adreces</h2>
+
+    <div id="addressList" class="address-list"></div>
+
+    <div class="btn-container">
+        <button id="addAddressBtn" class="btn btn-add" data-i18n="button.add_address">Afegir Adreça</button>
+        <button id="saveBtn" class="btn update-btn" data-i18n="button.save">Guardar</button>
+        <button id="closeBtn" class="btn btn-close" data-i18n="button.close">Tancar</button>
+    </div>
+
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/address-popup.js"></script>
+
+<script>
+    if (window.applyTranslations) applyTranslations();
+</script>
+
+</body>
+</html>

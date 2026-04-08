@@ -1,0 +1,77 @@
+{
+  "client": {
+    "portal": {
+      "title": "Portail des Clients"
+    },
+    "form": {
+      "title": "Créer un Client"
+    },
+    "name": "Nom",
+    "surname": "Prénom",
+    "age": "Âge",
+    "dni": "Numéro d'ID",
+    "email": "Email",
+    "address": "Adresse",
+    "city": "Ville",
+    "language": "Langue"
+  },
+
+  "button": {
+    "search": "Rechercher",
+    "add_client": "Ajouter un Client",
+    "add_address": "Ajouter une Adresse",
+    "add": "Ajouter",
+    "all": "Afficher Tous les Clients",
+    "reset": "Réinitialiser",
+    "update": "Mettre à Jour",
+    "delete": "Supprimer",
+    "save": "Enregistrer",
+    "close": "Fermer",
+    "show_address": "Afficher les Adresses"
+  },
+
+  "table": {
+    "id": "ID",
+    "name": "Nom",
+    "surname": "Prénom",
+    "age": "Âge",
+    "dni": "Numéro d'ID",
+    "email": "Email",
+    "addresses": "Adresses",
+    "actions": "Actions"
+  },
+
+  "lang": {
+    "spanish": "Espagnol",
+    "catalan": "Catalan",
+    "french": "Français",
+    "english": "Anglais"
+  },
+
+  "validation": {
+    "name_email_required": "Le nom et l'email sont obligatoires",
+    "at_least_one_address": "Au moins une adresse doit rester",
+    "address_required": "Au moins une adresse avec rue et ville est requise",
+    "street_city_required": "Les champs Rue et Ville sont obligatoires",
+    "cannot_delete_last_address": "Impossible de supprimer la seule adresse du client"
+  },
+
+    "success": {
+    "client_created": "Client créé avec succès !",
+    "client_updated": "Client mis à jour avec succès !",
+    "client_saved": "Client enregistré avec succès !",
+    "client_deleted": "Client supprimé avec succès !"
+  },
+  "error": {
+    "client_create": "Erreur lors de la création du client",
+    "client_update": "Impossible de mettre à jour le client",
+    "client_delete": "Impossible de supprimer le client",
+    "address_load": "Impossible de charger les adresses"
+  },
+  "confirm": {
+    "delete_client": "Voulez-vous vraiment supprimer ce client ?",
+    "close": "Voulez-vous vraiment fermer ?"
+  },
+  "no_results": "Pas de résultats"
+
+}

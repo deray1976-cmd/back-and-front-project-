@@ -5,6 +5,9 @@
 // URL del backend Spring Boot
 const SPRING_API_BASE_URL = "http://localhost:8080";
 
+// Ruta correcta al login (ara dins templates/)
+const LOGIN_PAGE = "../templates/login.html";
+
 // ─────────────────────────────────────────────
 // FUNCIÓ PRINCIPAL: apiFetch
 // ─────────────────────────────────────────────
@@ -25,8 +28,8 @@ async function apiFetch(endpoint, options = {}) {
     const token = localStorage.getItem("authToken");
 
     if (!token) {
-        console.error("No hi ha token. Redirigint al login.");
-        window.location.href = "http://localhost:3000/login.html";
+        console.error("Pas de token. Redirection vers la page de connexion.");
+        window.location.href = LOGIN_PAGE;
         return;
     }
 
@@ -41,11 +44,11 @@ async function apiFetch(endpoint, options = {}) {
         headers
     });
 
-    // Si el token és invàlid o caducat → redirigir al login
+    // Token invàlid o caducat → redirigir al login
     if (response.status === 401) {
-        console.warn("Token invàlid o caducat. Redirigint al login.");
+        console.warn("Token invalide ou expiré. Redirection vers la page de connexion.");
         localStorage.removeItem("authToken");
-        window.location.href = "http://localhost:3000/login.html";
+        window.location.href = LOGIN_PAGE;
         return;
     }
 
@@ -64,5 +67,5 @@ async function apiFetch(endpoint, options = {}) {
 
 function logout() {
     localStorage.removeItem("authToken");
-    window.location.href = "http://localhost:3000/login.html";
+    window.location.href = LOGIN_PAGE;
 }

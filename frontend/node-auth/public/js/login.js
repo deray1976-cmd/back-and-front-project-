@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
         errorBox.style.display = "none";
 
         if (!username || !password) {
-            errorBox.textContent = "Cal introduir usuari i contrasenya";
+            errorBox.textContent = "Veuillez saisir un nom d'utilisateur et un mot de passe";
             errorBox.style.display = "block";
             return;
         }
@@ -23,21 +23,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!res.ok) {
                 const data = await res.json();
-                errorBox.textContent = data.message || "Error de login";
+                errorBox.textContent = data.message || "Erreur de connexion";
                 errorBox.style.display = "block";
                 return;
             }
 
             const data = await res.json();
 
-            // Guardar token JWT
+            // Stocker le token JWT
             localStorage.setItem("authToken", data.token);
 
-            // Redirigir a la teva aplicació Spring Boot
-            window.location.href = "http://localhost:8080/index.html";
+            // Redirection vers l'application frontend
+            window.location.href = "../templates/index.html";
 
         } catch (err) {
-            errorBox.textContent = "Error de connexió amb el servidor";
+            errorBox.textContent = "Erreur de connexion au serveur";
             errorBox.style.display = "block";
         }
     });

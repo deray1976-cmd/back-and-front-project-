@@ -1,0 +1,73 @@
+{
+  "client" :{
+    "portal": {
+      "title": "Portal de Clients"
+    },
+    "form": {
+      "title": "Crear Client"
+    },
+    "name": "Nom",
+    "surname": "Cognom",
+    "age": "Edat",
+    "dni": "DNI",
+    "email": "Email",
+    "address": "Adreça",
+    "city": "Ciutat",
+    "language": "Idioma"
+  },
+  "button": { 
+    "search": "Cercar",
+    "add_client": "Afegir Client",
+    "add_address": "Afegir Adreça",
+    "add": "Afegir",
+    "all": "Veure tots els clients",
+    "reset": "Reset",
+    "update": "Actualitzar",
+    "delete": "Eliminar",
+    "save": "Guardar",
+    "close": "Tancar",
+    "show_address": "Mostrar Adreça"  
+  },
+  "table": {
+    "id": "ID",
+    "name": "Nom",
+    "surname": "Cognom",
+    "age": "Edat",
+    "dni": "DNI",
+    "email": "Email",
+    "addresses": "Adreces",
+    "actions": "Accions"
+  },
+"lang": {
+  "spanish": "Español",
+  "catalan": "Català",
+  "french": "Français",
+  "english": "English"
+},
+"validation": {
+  "name_email_required": "Nom i email són obligatoris",
+  "at_least_one_address": "Ha de haver-hi almenys una adreça amb carrer i ciutat",
+  "address_required": "L'adreça és obligatòria",
+  "street_city_required": "Els camps Carrer i Ciutat són obligatoris",
+  "cannot_delete_last_address": "No es pot eliminar l'única adreça del client"
+},
+  "success": {
+    "client_created": "Client creat correctament!",
+    "client_updated": "Client actualitzat correctament!",
+    "client_saved": "Client desat correctament!",
+    "client_deleted": "Client eliminat correctament!"
+  },
+  "error": {
+    "client_create": "Error al crear client",
+    "client_update": "Error al actualitzar client",
+    "client_delete": "Error al eliminar client",
+    "address_load": "Error al carregar adreça"
+  },
+  "confirm": {
+    "delete_client": "Segur que vols eliminar aquest client?",
+    "close": "Segur que vols tancar?"
+  },
+  "no_results": "No s'han trobat resultats"
+
+}
+

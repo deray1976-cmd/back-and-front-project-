@@ -1,0 +1,20 @@
+# FRONTEND
+frontend/node_modules/
+frontend/.env
+
+# BACKEND
+backend/target/
+backend/.env
+
+# DIRECTORIS QUE NO VOLEM PUJAR
+flow_in/
+flow_out/
+logs/
+oracle_data/
+conf/
+springboot/
+
+# FITXERS SENSIBLES
+*.log
+*.csv
+*.properties

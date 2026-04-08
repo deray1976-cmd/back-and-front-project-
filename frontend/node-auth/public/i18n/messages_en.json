@@ -1,0 +1,71 @@
+{
+  "client": {
+    "portal": {
+      "title": "Client Portal"
+    },
+    "form": {
+      "title": "Create Client"
+    },
+    "name": "Name",
+    "surname": "Surname",
+    "age": "Age",
+    "dni": "ID Number",
+    "email": "Email",
+    "address": "Address",
+    "city": "City",
+    "language": "Language"
+  },
+  "button": {
+    "search": "Search",
+    "add_client": "Add Client",
+    "add_address": "Add Address",
+    "add": "Add",
+    "all": "View all clients",
+    "reset": "Reset",
+    "update": "Update",
+    "delete": "Delete",
+    "save": "Save",
+    "close": "Close",
+    "show_address": "Show Address"
+  },
+  "table": {
+    "id": "ID",
+    "name": "Name",
+    "surname": "Surname",
+    "age": "Age",
+    "dni": "ID Number",
+    "email": "Email",
+    "addresses": "Addresses",
+    "actions": "Actions"
+  },
+  "lang": {
+    "spanish": "Spanish",
+    "catalan": "Catalan",
+    "french": "French",
+    "english": "English"
+  },
+  "validation": {
+    "name_email_required": "Name and email are required",
+    "at_least_one_address": "There must be at least one address with street and city",
+    "address_required": "Address is required",
+    "street_city_required": "Street and City fields are required",
+    "cannot_delete_last_address": "You cannot delete the client's only address"
+  },
+  "success": {
+    "client_created": "Client created successfully!",
+    "client_updated": "Client updated successfully!",
+    "client_saved": "Client saved successfully!",
+    "client_deleted": "Client deleted successfully!"
+  },
+  "error": {
+    "client_create": "Error creating client",
+    "client_update": "Error updating client",
+    "client_delete": "Error deleting client",
+    "address_load": "Error loading address"
+  },
+  "confirm": {
+    "delete_client": "Are you sure you want to delete this client?",
+    "close": "Are you sure you want to close?"
+  },
+  "no_results": "No results found"
+}

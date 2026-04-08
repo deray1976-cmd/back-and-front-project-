@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <title data-i18n="client.portal.title">Portal de Clients</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h2 data-i18n="client.portal.title">Portal de Clients</h2>
+
+    <!-- Formulari de selecció d'idioma -->
+    <form id="languageForm" class="form-row">
+        <label>
+            <span data-i18n="client.language">Idioma:</span>
+            <select id="langSelector">
+                <option value="ca" data-i18n="lang.catalan">Català</option>
+                <option value="fr" data-i18n="lang.french">Français</option>
+                <option value="en" data-i18n="lang.english">English</option>
+            </select>
+        </label>
+    </form>
+
+    <!-- Formulari de cerca -->
+    <form id="searchForm">
+
+        <div class="search-grid">
+
+            <label>
+                <span data-i18n="client.name">Nom:</span>
+                <input type="text" id="searchName" data-i18n-placeholder="client.name">
+            </label>
+
+            <label>
+                <span data-i18n="client.surname">Cognom:</span>
+                <input type="text" id="searchSurname" data-i18n-placeholder="client.surname">
+            </label>
+
+            <label>
+                <span data-i18n="client.age">Edat:</span>
+                <input type="number" id="searchEdat" min="0" data-i18n-placeholder="client.age">
+            </label>
+
+            <label>
+                <span data-i18n="client.dni">DNI:</span>
+                <input type="text" id="searchDni" data-i18n-placeholder="client.dni">
+            </label>
+
+            <label>
+                <span data-i18n="client.email">Email:</span>
+                <input type="email" id="searchEmail" data-i18n-placeholder="client.email">
+            </label>
+
+        </div>
+
+        <div class="btn-container">
+            <button type="submit" class="btn btn-primary" data-i18n="button.search">Cercar</button>
+            <button type="button" id="resetBtn" class="btn btn-reset" data-i18n="button.reset">Reset</button>
+        </div>
+
+    </form>
+
+    <div class="btn-container btn-container-left">
+        <button id="showAllBtn" class="btn btn-primary" data-i18n="button.all">Veure tots els clients</button>
+        <button id="addClientBtn" class="btn btn-add" data-i18n="button.add_client">Afegir Client</button>
+    </div>
+
+    <!-- Resultats de la cerca -->
+    <div id="searchResult">
+        <table id="resultsTable">
+            <thead>
+                <tr>
+                    <th data-i18n="table.id">ID</th>
+                    <th data-i18n="table.name">Nom</th>
+                    <th data-i18n="table.surname">Cognom</th>
+                    <th data-i18n="table.age">Edat</th>
+                    <th data-i18n="table.dni">DNI</th>
+                    <th data-i18n="table.email">Email</th>
+                    <th data-i18n="table.addresses">Adreces</th>
+                    <th data-i18n="table.actions">Accions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- JS -->
+<script src="/js/api.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/search-client.js"></script>
+
+<!-- 🔥 Tradueix quan TOT estigui carregat -->
+<script>
+    window.addEventListener("load", async () => {
+        if (window.i18nReady) await window.i18nReady;
+        if (window.applyTranslations) applyTranslations();
+    });
+</script>
+
+</body>
+</html>

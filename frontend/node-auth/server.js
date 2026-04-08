@@ -9,17 +9,27 @@ const path = require("path");
 
 const app = express();
 
-// Permetre JSON i CORS
+// Permetre JSON i CORS només des del frontend
 app.use(express.json());
-app.use(cors());
+app.use(cors({
+    origin: "http://localhost:3000"
+}));
 
 // ─────────────────────────────────────────────
-// 2) Servir fitxers estàtics
+// 2) Servir primer les plantilles (IMPORTANT)
+// ─────────────────────────────────────────────
+app.use('/templates', express.static(path.join(__dirname, 'public/templates')));
+app.use('/js', express.static(path.join(__dirname, 'public/js')));
+app.use('/css', express.static(path.join(__dirname, 'public/css')));
+app.use('/i18n', express.static(path.join(__dirname, 'public/i18n')));
+
+// ─────────────────────────────────────────────
+// 3) Servir la resta de fitxers estàtics
 // ─────────────────────────────────────────────
 app.use(express.static(path.join(__dirname, "public")));
 
 // ─────────────────────────────────────────────
-// 3) Llegir variables del .env
+// 4) Llegir variables del .env
 // ─────────────────────────────────────────────
 const PORT = process.env.NODE_PORT || 3000;
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME;
@@ -28,17 +38,17 @@ const JWT_SECRET = process.env.JWT_SECRET;
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || "1h";
 
 // ─────────────────────────────────────────────
-// 4) Endpoint de login
+// 5) Endpoint de login
 // ─────────────────────────────────────────────
 app.post("/login", (req, res) => {
     const { username, password } = req.body;
 
     if (!username || !password) {
-        return res.status(400).json({ message: "Falten camps" });
+        return res.status(400).json({ message: "Champs manquants" });
     }
 
     if (username !== ADMIN_USERNAME || password !== ADMIN_PASSWORD) {
-        return res.status(401).json({ message: "Credencials incorrectes" });
+        return res.status(401).json({ message: "Identifiants incorrects" });
     }
 
     const token = jwt.sign(
@@ -51,15 +61,15 @@ app.post("/login", (req, res) => {
 });
 
 // ─────────────────────────────────────────────
-// 5) Endpoint de prova
+// 6) Redirigir "/" cap al login
 // ─────────────────────────────────────────────
 app.get("/", (req, res) => {
-    res.send("Servidor d'autenticació Node.js operatiu");
+    res.redirect("/templates/login.html");
 });
 
 // ─────────────────────────────────────────────
-// 6) Iniciar servidor
+// 7) Iniciar servidor
 // ─────────────────────────────────────────────
 app.listen(PORT, () => {
-    console.log(`Servidor Node.js d'autenticació en marxa al port ${PORT}`);
+    console.log(`Serveur Node.js d'authentification actif sur le port ${PORT}`);
 });
