@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ../backend/clientmanager
+    container_name: clientmanager-backend
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ../frontend/node-auth
+    container_name: clientmanager-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      API_BASE_URL: "http://backend:8080"
